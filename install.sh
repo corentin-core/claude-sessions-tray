@@ -59,11 +59,11 @@ cat <<EOF
 Final steps (once):
   1. Enable the extension:
        gnome-extensions enable $EXT_UUID
-  2. Log out and back in
-     (Wayland only loads a new extension at session start).
-  3. Start the tray now:
-       setsid /usr/bin/python3 $TRAY_DEST/tray.py </dev/null >/dev/null 2>&1 &
-     (on later logins, autostart handles it)
+  2. Log out and back in: GNOME loads the extension, and autostart starts the tray.
+
+Updating instead? Restart the tray to load the new version:
+  pkill -f claude-sessions/tray.py; setsid /usr/bin/python3 $TRAY_DEST/tray.py </dev/null >/dev/null 2>&1 &
+A change to the extension still needs a relog.
 
 Conversation palette: Super+K from anywhere (after the relog).
 To change the shortcut:

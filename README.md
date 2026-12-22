@@ -70,7 +70,7 @@ Opening a result raises the right folder's window first: reopening a session out
 
 | | |
 |---|---|
-| Desktop | GNOME Shell 46, **Wayland** session |
+| Desktop | GNOME Shell 46 to 50, **Wayland** session |
 | Tray | `python3-gi`, `gir1.2-ayatanaappindicator3-0.1`, `gir1.2-gtk-3.0`, `gir1.2-notify-0.7` (preinstalled on Ubuntu GNOME) |
 | Bar | AppIndicator extension enabled (`ubuntu-appindicators` on Ubuntu, otherwise `appindicatorsupport@rgcjonas.gmail.com`) |
 | Claude | `claude` CLI on the `PATH`, VSCode extension **Anthropic.claude-code** |
@@ -88,11 +88,16 @@ Missing some of these? This is a Claude Code tool, so the quickest fix is to **a
 Then, once:
 
 1. `gnome-extensions enable claude-focus@corentin-core.github.io`
-2. **Log out / log back in**. Wayland only loads a new extension at login.
-3. The tray autostarts at later logins. To launch it now:
-   ```bash
-   setsid /usr/bin/python3 ~/.local/share/claude-sessions/tray.py </dev/null >/dev/null 2>&1 &
-   ```
+2. **Log out / log back in**. Wayland only loads a new extension at login, and autostart starts the tray.
+
+## Update
+
+```bash
+git pull && ./install.sh
+pkill -f claude-sessions/tray.py; setsid /usr/bin/python3 ~/.local/share/claude-sessions/tray.py </dev/null >/dev/null 2>&1 &
+```
+
+A change to the GNOME extension needs a relog.
 
 ## Settings
 
@@ -107,7 +112,7 @@ At the top of `~/.local/share/claude-sessions/tray.py`:
 | `NOTIFY_ON_READY` | notify when a session turns 🟠 ready | `True` |
 | `USAGE_POLL_SECONDS` | subscription-quota polling period | `180` |
 | `PROJECT_SUBMENU_MIN` | calm sessions per folder before it collapses into a submenu | `2` |
-| `FOCUS_DELAY` | focus → deep link delay; raise it if a click opens in the wrong window | `0` |
+| `FOLDER_OPEN_DELAY` | delay (s) between opening a folder and resuming a session in it; raise it if a session opens empty in the wrong window | `1.0` |
 | `TARGET_SESSION_BY_ID` | click targets the session by ID (`True`) or the folder (`False`) | `True` |
 
 ## Demo mode
@@ -129,6 +134,7 @@ See `demo/` for details.
 ## Known limitations
 
 - **Wayland**: loading or updating the extension requires a relog.
+- **Quota**: the tray reads the text of `claude -p /usage`. A change of its format in Claude Code can blank the quota until the tray is updated.
 - **Window raising is best-effort**: the tab is always targeted by session ID (deep link), but bringing its window to the front matches by folder name in the title. If that name isn't in the title, the window may not come forward, though the right tab still opens.
 
 ## Uninstall
