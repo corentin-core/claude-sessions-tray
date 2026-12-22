@@ -1937,6 +1937,12 @@ class Tray:
 
 
 if __name__ == "__main__":
+    _owned = Gio.bus_get_sync(Gio.BusType.SESSION).call_sync(
+        "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",
+        "NameHasOwner", GLib.Variant("(s)", (DBUS_NAME,)), GLib.VariantType("(b)"),
+        Gio.DBusCallFlags.NONE, -1, None).unpack()[0]
+    if _owned:
+        sys.exit("Claude Sessions tray is already running.")
     tray = Tray()
     if "--demo-notify" in sys.argv:  # fire one sample notification for a screenshot
         _demo = next((s for s in _demo_sessions() if s["state"] == "waiting"), None)
