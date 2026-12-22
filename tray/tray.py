@@ -60,10 +60,16 @@ TARGET_SESSION_BY_ID = True
 PROJECT_SUBMENU_MIN = 2
 
 
+def _extension_version(path):
+    """« …/anthropic.claude-code-2.1.353-linux-x64/… » -> (2, 1, 353)."""
+    m = re.search(r"anthropic\.claude-code-(\d+)\.(\d+)\.(\d+)", path)
+    return tuple(map(int, m.groups())) if m else ()
+
+
 def claude_bin():
     return shutil.which("claude") or max(
         glob.glob(f"{HOME}/.vscode/extensions/anthropic.claude-code-*/resources/native-binary/claude"),
-        default="claude",
+        key=_extension_version, default="claude",
     )
 
 
