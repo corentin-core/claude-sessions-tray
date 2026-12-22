@@ -567,7 +567,7 @@ def open_archived_session(cwd, session_id):
 # "amelior" matches "Amélioration".
 DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "history.db")
 _index_lock = threading.Lock()
-_SCHEMA_VERSION = 4  # bump => tables dropped and rebuilt from the transcripts
+_SCHEMA_VERSION = 5  # bump => tables dropped and rebuilt from the transcripts
 
 # Columns of `meta` in the order read by `_row`.
 _META_COLS = "path, mtime, session_id, cwd, folder, title, branch, last_prompt"
@@ -677,6 +677,7 @@ def _usage_of(path):
      (tool_result) don't count as prompts."""
     usage_rows = {}
     turn_rows = {}
+    seen = set()  # one entry per content block, each repeating its message's usage
     try:
         with open(path, encoding="utf-8", errors="replace") as fh:
             for line in fh:
@@ -694,6 +695,11 @@ def _usage_of(path):
                     usage = (e.get("message") or {}).get("usage") or {}
                     if not usage:
                         continue
+                    msg_id = (e.get("message") or {}).get("id")
+                    if msg_id:
+                        if msg_id in seen:
+                            continue
+                        seen.add(msg_id)
                     day = _local_day(e.get("timestamp"))
                     if not day:
                         continue
