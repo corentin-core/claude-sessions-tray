@@ -80,7 +80,7 @@ def list_live_sessions():
 
 
 _USAGE_LINE = re.compile(
-    r"\s*(Current [^:]+):\s*(\d+)% used(?:\s*·\s*resets\s+(.+?))?\s*$"
+    r"\s*(Current [^:]+):\s*(\d+)% used(?:.*?·\s*resets\s+(.+?))?\s*$"
 )
 _USAGE_SHORT = {
     "Current session": "session",
