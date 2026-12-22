@@ -17,9 +17,11 @@ chmod +x "$TRAY_DEST/tray.py"
 # bundled fallback (generic spark). new_with_path resolves "claude" to .png or .svg.
 rm -f "$TRAY_DEST/icons/claude.png" "$TRAY_DEST/icons/claude.svg"
 if [ -f "$CLAUDE_ICON" ]; then
-    cp "$CLAUDE_ICON" "$TRAY_DEST/icons/claude.png"
+    ICON_FILE="$TRAY_DEST/icons/claude.png"
+    cp "$CLAUDE_ICON" "$ICON_FILE"
 else
-    cp "$HERE/assets/claude-fallback.svg" "$TRAY_DEST/icons/claude.svg"
+    ICON_FILE="$TRAY_DEST/icons/claude.svg"
+    cp "$HERE/assets/claude-fallback.svg" "$ICON_FILE"
     echo "  (Claude desktop logo not found → fallback icon)"
 fi
 
@@ -38,7 +40,7 @@ Type=Application
 Name=Claude Sessions
 Comment=Claude Code sessions waiting for an instruction
 Exec=/usr/bin/python3 $TRAY_DEST/tray.py
-Icon=$TRAY_DEST/icons/claude.png
+Icon=$ICON_FILE
 Terminal=false
 X-GNOME-Autostart-enabled=true
 EOF

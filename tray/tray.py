@@ -996,7 +996,9 @@ try:
 except (ValueError, ImportError):
     Notify = None  # type: ignore
 
-ICON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "claude.png")
+_ICON_BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "claude")
+ICON_PATH = next((f"{_ICON_BASE}.{ext}" for ext in ("png", "svg")
+                  if os.path.exists(f"{_ICON_BASE}.{ext}")), f"{_ICON_BASE}.png")
 
 # DBus service called by the GNOME extension when the global shortcut is pressed.
 DBUS_NAME = "io.github.corentin_core.ClaudeTray"
