@@ -27,6 +27,13 @@ const IFACE = `
 // Wayland's focus-stealing prevention.
 const PALETTE_TITLE = 'search a conversation';
 
+// A VSCode title is "<editor> - <folder> - … - Visual Studio Code". True if one
+// of its parts is the folder name: "explorer" must not match "salt-explorer".
+// A remote suffix such as "[SSH: host]" is ignored.
+function titleHasFolder(title, folder) {
+    return title.split(' - ').some(part => part.replace(/\s*\[[^\]]*\]$/, '').trim() === folder);
+}
+
 export default class ClaudeFocusExtension extends Extension {
     enable() {
         this._dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, this);
@@ -110,7 +117,7 @@ export default class ClaudeFocusExtension extends Extension {
         return false;
     }
 
-    // Activate the first VSCode window whose title contains `pattern`. A window
+    // Activate the first VSCode window whose title names the folder `pattern`. A window
     // is recognized as VSCode by its wm_class OR the "visual studio code" title
     // signature -> never a Firefox tab with a close-looking title.
     FocusWindow(pattern) {
@@ -122,7 +129,7 @@ export default class ClaudeFocusExtension extends Extension {
             const wmClass = (win.get_wm_class() || '').toLowerCase();
             const title = (win.get_title() || '').toLowerCase();
             const isVSCode = wmClass.includes('code') || title.includes('visual studio code');
-            if (isVSCode && title.includes(needle)) {
+            if (isVSCode && titleHasFolder(title, needle)) {
                 win.activate(global.get_current_time());
                 return true;
             }
@@ -130,8 +137,8 @@ export default class ClaudeFocusExtension extends Extension {
         return false;
     }
 
-    // True if the active window is a VSCode window whose title contains
-    // `pattern`: same recognition as FocusWindow, but on the focused window
+    // True if the active window is a VSCode window whose title names the
+    // folder `pattern`: same recognition as FocusWindow, but on the focused window
     // only. Lets the tray skip notifying a session already in view.
     IsFocused(pattern) {
         const needle = (pattern || '').toLowerCase();
@@ -143,7 +150,7 @@ export default class ClaudeFocusExtension extends Extension {
         const wmClass = (win.get_wm_class() || '').toLowerCase();
         const title = (win.get_title() || '').toLowerCase();
         const isVSCode = wmClass.includes('code') || title.includes('visual studio code');
-        return isVSCode && title.includes(needle);
+        return isVSCode && titleHasFolder(title, needle);
     }
 
     // Diagnostic: "wm_class :: title" per window (Eval being blocked).
