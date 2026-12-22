@@ -150,7 +150,8 @@ def fetch_usage():
     env = {k: v for k, v in os.environ.items() if k not in _AUTH_OVERRIDE_VARS}
     try:
         out = subprocess.run(
-            [claude_bin(), "-p", "/usage", "--output-format", "json"],
+            [claude_bin(), "-p", "/usage", "--output-format", "json",
+             "--no-session-persistence"],
             capture_output=True, text=True, timeout=USAGE_CMD_TIMEOUT,
             stdin=subprocess.DEVNULL, env=env,
         ).stdout
