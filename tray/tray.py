@@ -393,22 +393,13 @@ def humanize(seconds):
     return f"{seconds // 86400}j"
 
 
-_MODEL_SHORT = {
-    "claude-opus-4-8": "opus 4.8",
-    "claude-opus-4-7": "opus 4.7",
-    "claude-opus-4-6": "opus 4.6",
-    "claude-fable-5": "fable 5",
-    "claude-sonnet-5": "sonnet 5",
-    "claude-sonnet-4-6": "sonnet 4.6",
-    "claude-haiku-4-5": "haiku 4.5",
-}
-
-
 def model_label(model):
-    """« claude-opus-4-8 » -> « opus 4.8 ». Readable fallback for an unknown id."""
+    """« claude-opus-4-8 » -> « opus 4.8 »."""
     if not model:
         return ""
-    return _MODEL_SHORT.get(model, model.replace("claude-", "").replace("-", " "))
+    name, _, version = model.removeprefix("claude-").partition("-")
+    version = re.sub(r"-\d{8}$", "", version)  # date-stamped ids
+    return f"{name} {version.replace('-', '.')}".strip()
 
 
 def human_tokens(n):
