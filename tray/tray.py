@@ -71,7 +71,7 @@ def list_live_sessions():
     """Live interactive sessions, across all folders."""
     try:
         out = subprocess.run(
-            [claude_bin(), "agents", "--json", "--all"],
+            [claude_bin(), "agents", "--json"],
             capture_output=True, text=True, timeout=20, stdin=subprocess.DEVNULL,
         ).stdout
         return json.loads(out or "[]")

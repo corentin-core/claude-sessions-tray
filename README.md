@@ -27,7 +27,7 @@ I run many Claude Code sessions at once, one VSCode window per folder, and kept 
 - **Zed**: same, the agent is rooted at the first folder.
 - **Terminal** (`claude agents`) does list everything, but I prefer VSCode's rendering and opening code straight from the deep links Claude gives me.
 
-`claude agents --json --all` is the one thing that sees every session across folders, so the tray builds on it.
+`claude agents --json` is the one thing that sees every session across folders, so the tray builds on it.
 
 ## Why a GNOME extension?
 
@@ -46,7 +46,7 @@ State comes from the **last event in the session's transcript**, not from write 
 - last assistant `tool_use`, or your prompt without a reply → **working** (🔵)
 - Claude's turn but silent > `STUCK_WINDOW` → **stuck** (🔴), likely a hung tool or a crashed CLI
 
-The live list comes from `claude agents --json --all`. Two sessions with an identical label get a `#handle` suffix to tell them apart.
+The live list comes from `claude agents --json`. Two sessions with an identical label get a `#handle` suffix to tell them apart.
 
 ## Search
 
