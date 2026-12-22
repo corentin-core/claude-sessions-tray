@@ -42,6 +42,7 @@ The extension also carries the global shortcut (Super+K): it calls the tray's `i
 State comes from the **last event in the session's transcript**, not from write freshness, so a long-running tool doesn't drop it back to "working":
 
 - last assistant `end_turn` → **ready** (🟠), or **idle** (⚪) if silent > `WAITING_WINDOW`
+- `end_turn` while background tasks still run (`busy` in `claude agents`) → **working** (🔵)
 - last assistant `tool_use`, or your prompt without a reply → **working** (🔵)
 - Claude's turn but silent > `STUCK_WINDOW` → **stuck** (🔴), likely a hung tool or a crashed CLI
 

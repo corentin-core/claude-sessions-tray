@@ -300,6 +300,8 @@ def session_state(session):
         base["state"] = "waiting"
     elif mtime_age < STREAMING_WINDOW:
         base["state"] = "working"
+    elif ended and session.get("status") == "busy":  # turn over, background tasks still running
+        base["state"] = "working"
     elif ended:  # user's turn
         base["state"] = "idle" if mtime_age >= WAITING_WINDOW else "waiting"
     elif mtime_age >= STUCK_WINDOW:  # Claude's turn but silent for too long
