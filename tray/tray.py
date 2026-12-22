@@ -398,7 +398,7 @@ def humanize(seconds):
         return f"{seconds // 60}min"
     if seconds < 86400:
         return f"{seconds // 3600}h{(seconds % 3600) // 60:02d}"
-    return f"{seconds // 86400}j"
+    return f"{seconds // 86400}d"
 
 
 def model_label(model):
@@ -432,9 +432,9 @@ _WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 
 def reset_clock(epoch):
-    """Absolute reset time: « 15h00 » today, « Thu 15h00 » otherwise."""
+    """Absolute reset time: « 15:00 » today, « Thu 15:00 » otherwise."""
     dt = datetime.fromtimestamp(epoch)
-    hm = f"{dt.hour}h{dt.minute:02d}"
+    hm = f"{dt.hour}:{dt.minute:02d}"
     if dt.date() == datetime.now().date():
         return hm
     return f"{_WEEKDAYS[dt.weekday()]} {hm}"
