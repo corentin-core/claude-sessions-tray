@@ -8,6 +8,13 @@ TRAY_DEST="$HOME/.local/share/claude-sessions"
 EXT_DEST="$HOME/.local/share/gnome-shell/extensions/$EXT_UUID"
 CLAUDE_ICON="/usr/share/icons/hicolor/256x256/apps/claude-desktop.png"
 
+echo "→ Dependencies"
+if ! /usr/bin/python3 -c 'import gi; gi.require_version("Gtk", "3.0"); gi.require_version("AyatanaAppIndicator3", "0.1")' 2>/dev/null; then
+    echo "  /usr/bin/python3 lacks PyGObject, GTK 3 or Ayatana AppIndicator. On Debian or Ubuntu:" >&2
+    echo "    sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7" >&2
+    exit 1
+fi
+
 echo "→ Tray applet"
 mkdir -p "$TRAY_DEST/icons"
 cp "$HERE/tray/tray.py" "$TRAY_DEST/tray.py"
